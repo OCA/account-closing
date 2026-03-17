@@ -3,9 +3,9 @@ lines.
 
 It also adds an option *Must Have Start/End Dates* on the product form
 (in the *Accounting* tab) ; if you enable this option, you will get an
-error message if you try to post an invoice/move that constains such a
+error message if you try to post an invoice that contains such a
 product on one of its lines and doesn't have start/end dates on that
-line.
+line (journal entries are not checked).
 
 On a draft invoice/move, a line is allowed to have only one of the two
 dates : the presence of both dates is only checked when the invoice/move
