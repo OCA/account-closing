@@ -54,8 +54,12 @@ class AccountMoveLine(models.Model):
                 # only when posting the invoice, because some users want to use the
                 # module account_invoice_start_end_dates WITHOUT the module
                 # sale_start_end_dates for a good reason.
+                # Journal entries are excluded: they carry a product without ever
+                # exposing the dates, and every one of their lines has
+                # display_type == "product".
                 if (
-                    moveline.display_type == "product"
+                    moveline.move_id.is_invoice(include_receipts=True)
+                    and moveline.display_type == "product"
                     and moveline.product_id.must_have_dates
                     and not moveline.start_date
                 ):
