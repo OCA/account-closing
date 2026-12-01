@@ -65,7 +65,7 @@ class TestAccountCutoff(AccountTestInvoicingCommon):
                 {
                     "parent_id": cutoff.id,
                     "account_id": self.line_account.id,
-                    "cutoff_account_id": self.cutoff_account.id,
+                    "cutoff_account_id": self.line_account.id,
                     "cutoff_amount": 50,
                 }
             )
@@ -93,10 +93,16 @@ class TestAccountCutoff(AccountTestInvoicingCommon):
         self.company.post_cutoff_move = False
         cutoff = self._create_cutoff()
         cutoff.auto_reverse = False
+        cutoff.move_partner = False
+        cutoff.line_ids.partner_id = self.partner_a
         cutoff.create_move()
         self.assertTrue(cutoff.move_id)
         self.assertEqual(cutoff.move_id.state, "draft")
         self.assertFalse(cutoff.move_reversal_id)
+        counterpart = cutoff.move_id.line_ids.filtered_domain(
+            [("account_id", "=", self.cutoff_account.id)]
+        )
+        self.assertRecordValues(counterpart, [{"partner_id": False, "balance": 50}])
 
     def test_create_move_auto_reverse(self):
         """create_move with auto_reverse creates a reversal dated the next day"""
@@ -120,6 +126,43 @@ class TestAccountCutoff(AccountTestInvoicingCommon):
         cutoff.create_move()
         self.assertEqual(cutoff.move_id.state, "posted")
         self.assertEqual(cutoff.move_reversal_id.state, "posted")
+
+    def test_create_move_counterpart_by_partner(self):
+        self.company.post_cutoff_move = False
+        cutoff = self._create_cutoff(cutoff_type="prepaid_expense")
+        cutoff.auto_reverse = True
+        cutoff.move_partner = True
+        cutoff.line_ids.write({"partner_id": self.partner_a.id, "cutoff_amount": 10})
+        expense_account = self.company_data["default_account_expense"]
+        cutoff.line_ids = [
+            Command.create(
+                {
+                    "account_id": expense_account.id,
+                    "cutoff_account_id": expense_account.id,
+                    "partner_id": partner_id,
+                    "cutoff_amount": amount,
+                }
+            )
+            for partner_id, amount in [
+                (self.partner_a.id, 5),
+                (self.partner_b.id, -3),
+                (False, 7),
+            ]
+        ]
+        cutoff.create_move()
+
+        expected = [(self.partner_a.id, 15), (self.partner_b.id, -3), (False, 7)]
+        counterpart_domain = [("account_id", "=", self.cutoff_account.id)]
+        counterpart = cutoff.move_id.line_ids.filtered_domain(counterpart_domain)
+        reversal = cutoff.move_reversal_id.line_ids.filtered_domain(counterpart_domain)
+        self.assertCountEqual(
+            counterpart.mapped(lambda line: (line.partner_id.id, line.balance)),
+            expected,
+        )
+        self.assertCountEqual(
+            reversal.mapped(lambda line: (line.partner_id.id, line.balance)),
+            [(partner_id, -balance) for partner_id, balance in expected],
+        )
 
     def test_back2draft_clears_reversal(self):
         """back2draft unlinks the move and clears the computed reversal field"""

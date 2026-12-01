@@ -247,7 +247,7 @@ class AccountCutoff(models.Model):
     def _prepare_move(self, to_provision):
         self.ensure_one()
         movelines_to_create = []
-        amount_total = 0
+        amounts_by_partner = defaultdict(float)
         ref = self.move_ref
         merge_keys = self._get_merge_keys()
         for merge_values, amount in to_provision.items():
@@ -265,19 +265,19 @@ class AccountCutoff(models.Model):
                 vals[k] = value
 
             movelines_to_create.append(Command.create(vals))
-            amount_total += amount
+            partner_id = vals.get("partner_id") if self.move_partner else False
+            amounts_by_partner[partner_id or False] += amount
 
-        # add counter-part
-        counterpart_amount = self.company_currency_id.round(amount_total * -1)
-        movelines_to_create.append(
-            Command.create(
-                {
-                    "account_id": self.cutoff_account_id.id,
-                    "debit": counterpart_amount < 0 and counterpart_amount * -1 or 0,
-                    "credit": counterpart_amount >= 0 and counterpart_amount or 0,
-                },
-            )
-        )
+        for partner_id, amount_total in amounts_by_partner.items():
+            counterpart_amount = self.company_currency_id.round(-amount_total)
+            vals = {
+                "account_id": self.cutoff_account_id.id,
+                "debit": counterpart_amount < 0 and counterpart_amount * -1 or 0,
+                "credit": counterpart_amount >= 0 and counterpart_amount or 0,
+            }
+            if partner_id:
+                vals["partner_id"] = partner_id
+            movelines_to_create.append(Command.create(vals))
 
         res = {
             "company_id": self.company_id.id,
