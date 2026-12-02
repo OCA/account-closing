@@ -1,0 +1,11 @@
+[project]
+name = "odoo-addons-oca-account-closing"
+version = "20.0.20261202.0"
+dependencies = [
+    "odoo-addon-account_invoice_start_end_dates==20.0.*",
+]
+classifiers=[
+    "Programming Language :: Python",
+    "Framework :: Odoo",
+    "Framework :: Odoo :: 20.0",
+]
