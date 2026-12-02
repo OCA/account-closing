@@ -83,6 +83,11 @@ class AccountCutoff(models.Model):
         precompute=True,
         tracking=True,
     )
+    move_counterpart_partner = fields.Boolean(
+        string="Partner on Counterpart Lines",
+        help="Group the counterpart on the cut-off account by partner.",
+        tracking=True,
+    )
     cutoff_account_id = fields.Many2one(
         comodel_name="account.account",
         string="Cut-off Account",
@@ -247,11 +252,31 @@ class AccountCutoff(models.Model):
     def _prepare_move(self, to_provision):
         self.ensure_one()
         movelines_to_create = []
-        amounts_by_partner = defaultdict(float)
         ref = self.move_ref
         merge_keys = self._get_merge_keys()
+        partner_index = None
+        if self.move_counterpart_partner and "partner_id" in merge_keys:
+            partner_index = merge_keys.index("partner_id")
+        currency = self.company_currency_id
+        amounts_by_partner = defaultdict(float)
+        provision_amounts = defaultdict(float)
         for merge_values, amount in to_provision.items():
-            amount = self.company_currency_id.round(amount)
+            amount = currency.round(amount)
+            partner_id = False
+            if partner_index is not None:
+                partner_id = merge_values[partner_index] or False
+                if not self.move_partner:
+                    # Merge the provision lines again without their partner.
+                    merge_values = (
+                        *merge_values[:partner_index],
+                        False,
+                        *merge_values[partner_index + 1 :],
+                    )
+            amounts_by_partner[partner_id] += amount
+            provision_amounts[merge_values] += amount
+
+        for merge_values, amount in provision_amounts.items():
+            amount = currency.round(amount)
             vals = {
                 "debit": amount < 0 and amount * -1 or 0,
                 "credit": amount >= 0 and amount or 0,
@@ -265,11 +290,9 @@ class AccountCutoff(models.Model):
                 vals[k] = value
 
             movelines_to_create.append(Command.create(vals))
-            partner_id = vals.get("partner_id") if self.move_partner else False
-            amounts_by_partner[partner_id or False] += amount
 
         for partner_id, amount_total in amounts_by_partner.items():
-            counterpart_amount = self.company_currency_id.round(-amount_total)
+            counterpart_amount = currency.round(-amount_total)
             vals = {
                 "account_id": self.cutoff_account_id.id,
                 "debit": counterpart_amount < 0 and counterpart_amount * -1 or 0,
@@ -299,7 +322,11 @@ class AccountCutoff(models.Model):
         """
         partner_id = cutoff_line.partner_id.id or False
         return {
-            "partner_id": self.move_partner and partner_id or False,
+            "partner_id": (
+                partner_id
+                if self.move_partner or self.move_counterpart_partner
+                else False
+            ),
             "account_id": cutoff_line.cutoff_account_id.id,
             "analytic_distribution": cutoff_line.analytic_distribution,
             "amount": cutoff_line.cutoff_amount,
