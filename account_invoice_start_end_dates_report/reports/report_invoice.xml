@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2024- Le Filament (https://le-filament.com)
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <template
+        id="report_invoice_document_start_end_date"
+        inherit_id="account.report_invoice_document"
+    >
+        <xpath
+            expr="//table/tbody//td[@name='account_invoice_line_name']"
+            position="inside"
+        >
+            <t t-if="line.start_date and line.end_date">
+                <br />
+                <t>
+                    Period : <span t-field="line.start_date" /> - <span
+                    t-field="line.end_date"
+                />
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>
