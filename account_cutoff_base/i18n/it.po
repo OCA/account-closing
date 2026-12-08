@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: account-closing (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-08-19 22:38+0000\n"
-"PO-Revision-Date: 2026-05-13 09:45+0000\n"
+"PO-Revision-Date: 2026-12-08 13:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (http://www.transifex.com/oca/OCA-account-closing-8-0/"
 "language/it/)\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_cutoff_base
 #: model:ir.actions.act_window,help:account_cutoff_base.account_cutoff_mapping_action
@@ -68,7 +68,7 @@ msgstr "Riga scritture fine periodo"
 #: view:account.cutoff.mapping:account_cutoff_base.account_cutoff_mapping_tree
 #: model:ir.model,name:account_cutoff_base.model_account_cutoff_mapping
 msgid "Account Cut-off Mapping"
-msgstr "Gestione conti per ratei e risconti."
+msgstr "Gestione conti per ratei e risconti"
 
 #. module: account_cutoff_base
 #: model:ir.model,name:account_cutoff_base.model_account_cutoff_tax_line
@@ -148,7 +148,7 @@ msgstr "Base"
 #. module: account_cutoff_base
 #: help:account.cutoff.tax.line,base:0
 msgid "Base Amount in the currency of the PO."
-msgstr "Valore di base nella valuta dell'Ordine di Acquisto"
+msgstr "Valore di base nella valuta dell'ordine di acquisto."
 
 #. module: account_cutoff_base
 #: model:ir.model,name:account_cutoff_base.model_res_company
@@ -194,7 +194,7 @@ msgstr "Valuta"
 #. module: account_cutoff_base
 #: help:account.cutoff.line,currency_id:0
 msgid "Currency of the 'Amount' field."
-msgstr "Valuta del campo \"Valore\""
+msgstr "Valuta del campo \"Valore\"."
 
 #. module: account_cutoff_base
 #: field:account.cutoff.line,parent_id:0
@@ -307,7 +307,7 @@ msgstr "Sezionali Scritture di Fine Periodo"
 #. module: account_cutoff_base
 #: help:account.cutoff,message_last_post:0
 msgid "Date of the last message posted on the record."
-msgstr "Data ultimo messaggio associato alla scrittura"
+msgstr "Data ultimo messaggio associato alla scrittura."
 
 #. module: account_cutoff_base
 #: field:res.company,default_cutoff_journal_id:0
@@ -538,7 +538,7 @@ msgid ""
 msgstr ""
 "Questa etichetta verrà inserita nel campo 'Nome' delle righe relative ai "
 "Movimenti nel Conto delle Scritture di Fine Periodo e nel campo "
-"'Riferimento' del Movimento nel Conto delle Scritture di Fine Periodo"
+"'Riferimento' del Movimento nel Conto delle Scritture di Fine Periodo."
 
 #. module: account_cutoff_base
 #: field:account.cutoff,total_cutoff_amount:0
