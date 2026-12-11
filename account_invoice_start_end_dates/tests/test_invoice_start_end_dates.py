@@ -23,6 +23,11 @@ class TestInvoiceStartEndDates(TransactionCase):
             "income",
             cls.env.company,
         )
+        cls.account_expense = cls.env["account.chart.template"]._get_demo_account(
+            "expense",
+            "expense",
+            cls.env.company,
+        )
         cls.maint_product = cls.env["product.product"].create(
             {
                 "name": "Maintenance contract",
@@ -109,6 +114,48 @@ class TestInvoiceStartEndDates(TransactionCase):
         )
         with self.assertRaises(ValidationError):
             inv.action_post()
+
+    def test_journal_entry_without_dates(self):
+        """A journal entry is not an invoice, so the dates are not enforced.
+
+        Every line of an entry has display_type == "product" and nothing exposes
+        the dates on the entry form. Odoo Enterprise relies on this to generate
+        its deferral entries: they copy the product of the invoice line but
+        never carry its dates.
+        """
+        general_journal = self.env["account.journal"].search(
+            [
+                *self.env["account.journal"]._check_company_domain(self.env.company),
+                ("type", "=", "general"),
+            ],
+            limit=1,
+        )
+        entry = self.move_model.create(
+            {
+                "move_type": "entry",
+                "journal_id": general_journal.id,
+                "line_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.maint_product.id,
+                            "name": "Deferral of maintenance contract",
+                            "account_id": self.account_revenue.id,
+                            "balance": 1200,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "product_id": self.maint_product.id,
+                            "name": "Deferral of maintenance contract",
+                            "account_id": self.account_expense.id,
+                            "balance": -1200,
+                        }
+                    ),
+                ],
+            }
+        )
+        entry.action_post()
+        self.assertEqual(entry.state, "posted")
 
     def test_date_order(self):
         with self.assertRaises(ValidationError):
