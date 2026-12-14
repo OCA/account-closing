@@ -1,0 +1,1 @@
+You can include the start and end dates in the invoice line description so they appear on the generated PDF. To enable this at the company level, go to Settings and activate "Include Start & End Dates in Invoice Line Name".
