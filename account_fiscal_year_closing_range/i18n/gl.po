@@ -6,258 +6,328 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid "%(count)d mapping lines created using destination code %(code)s."
 msgstr ""
+"%(count)d liñas de asignación creadas usando o código de destino %(code)s."
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_template_form_range
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-exclamation-triangle mr-2\"/>\n"
 "                    Please save the template first before using the range wizard."
 msgstr ""
+"<i class=\"fa fa-exclamation-triangle mr-2\"/>\n"
+"                    Garde primeiro o modelo antes de usar o asistente de "
+"intervalos."
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_form_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_template_form_range
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-info-circle mr-2\"/>\n"
 "                        Use the wizard to generate individual mapping lines for a specific range of accounts."
 msgstr ""
+"<i class=\"fa fa-info-circle mr-2\"/>\n"
+"                        Use o asistente para xerar liñas de asignación "
+"individuais para un intervalo específico de contas."
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-info-circle mr-2\"/>\n"
 "                    This wizard creates individual mapping lines for\n"
 "                    <strong>every account</strong> found within the specified range.\n"
 "                    Ideal for mapping entire groups of accounts to a single result."
 msgstr ""
+"<i class=\"fa fa-info-circle mr-2\"/>\n"
+"                    Este asistente crea liñas de asignación individuais "
+"para\n"
+"                    <strong>cada conta</strong> atopada dentro do intervalo "
+"especificado.\n"
+"                    Ideal para asignar grupos enteiros de contas a un único "
+"resultado."
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "<span>to</span>"
-msgstr ""
+msgstr "<span>a</span>"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Account Range"
-msgstr ""
+msgstr "Intervalo de contas"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Accounts to be Mapped"
-msgstr ""
+msgstr "Contas que se van asignar"
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid ""
 "Cannot generate range mappings: The fiscal year closing template is not "
 "properly linked to a parent template.This usually happens when trying to use"
 " the wizard before saving the template. Please save the template first and "
 "try again."
 msgstr ""
+"Non se poden xerar as asignacións de intervalos: o modelo de peche de "
+"exercicio non está ligado correctamente a un modelo pai. Isto adoita ocorrer "
+"cando se intenta usar o asistente antes de gardar o modelo. Garde primeiro o "
+"modelo e ténteo de novo."
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Destination"
-msgstr ""
+msgstr "Destino"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__dest_account_id
+#, fuzzy
 msgid "Destination Account"
-msgstr ""
+msgstr "Conta de destino"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__dest_account_code
+#, fuzzy
 msgid "Destination Account Code"
-msgstr ""
+msgstr "Código da conta de destino"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Discard"
-msgstr ""
+msgstr "Descartar"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__account_end_id
+#, fuzzy
 msgid "End Account"
-msgstr ""
+msgstr "Conta final"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_account_fiscalyear_closing_mapping__code_end
+#, fuzzy
 msgid "End Account Code"
-msgstr ""
+msgstr "Código da conta final"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__fyc_config_id
+#, fuzzy
 msgid "Fiscal Year Closing Config"
-msgstr ""
+msgstr "Configuración do peche de exercicio"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__fyc_config_template_id
+#, fuzzy
 msgid "Fiscal Year Closing Config Template"
-msgstr ""
+msgstr "Modelo de configuración do peche de exercicio"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model,name:account_fiscal_year_closing_range.model_account_fiscalyear_closing_config
+#, fuzzy
 msgid "Fiscal year closing configuration"
-msgstr ""
+msgstr "Configuración de peche do ano fiscal"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model,name:account_fiscal_year_closing_range.model_account_fiscalyear_closing_mapping
+#, fuzzy
 msgid "Fiscal year closing mapping"
-msgstr ""
+msgstr "Asignación do peche do ano fiscal"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.actions.act_window,name:account_fiscal_year_closing_range.action_account_fiscalyear_closing_mapping_range_wizard
+#, fuzzy
 msgid "Generate Account Range"
-msgstr ""
+msgstr "Xerar intervalo de contas"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Generate Account Range Mappings"
-msgstr ""
+msgstr "Xerar asignacións de intervalos de contas"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Generate Mappings"
-msgstr ""
+msgstr "Xerar asignacións"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_form_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_template_form_range
+#, fuzzy
 msgid "Generate Range"
-msgstr ""
+msgstr "Xerar intervalo"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__name_prefix
+#, fuzzy
 msgid "Mapping Name Prefix"
-msgstr ""
+msgstr "Prefixo do nome da asignación"
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid "No accounts found in the selected range."
-msgstr ""
+msgstr "Non se atoparon contas no intervalo seleccionado."
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid "Please enter a destination account code."
-msgstr ""
+msgstr "Introduza un código de conta de destino."
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid "Please select a destination account."
-msgstr ""
+msgstr "Seleccione unha conta de destino."
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__preview_account_ids
+#, fuzzy
 msgid "Preview Accounts"
-msgstr ""
+msgstr "Contas de previsualización"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "Source Range"
-msgstr ""
+msgstr "Intervalo de orixe"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__account_start_id
+#, fuzzy
 msgid "Start Account"
-msgstr ""
+msgstr "Conta inicial"
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,field_description:account_fiscal_year_closing_range.field_account_fiscalyear_closing_mapping__code_start
+#, fuzzy
 msgid "Start Account Code"
-msgstr ""
+msgstr "Código da conta inicial"
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid "Success"
-msgstr ""
+msgstr "Éxito"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "The account code where the balance will be transferred to."
-msgstr ""
+msgstr "O código da conta á que se transferirá o saldo."
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "The account where the balance will be transferred to."
-msgstr ""
+msgstr "A conta á que se transferirá o saldo."
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,help:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__dest_account_code
+#, fuzzy
 msgid ""
 "The code of the destination account (e.g., 3.1.01.001). Used for templates, "
 "which are not tied to a single company."
 msgstr ""
+"O código da conta de destino (p. ex., 3.1.01.001). Utilízase para os "
+"modelos, que non están vinculados a unha única empresa."
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model.fields,help:account_fiscal_year_closing_range.field_fiscalyear_closing_range_wizard__dest_account_id
+#, fuzzy
 msgid "The destination account where the balance will be transferred to."
-msgstr ""
+msgstr "A conta de destino á que se transferirá o saldo."
 
 #. module: account_fiscal_year_closing_range
 #. odoo-python
 #: code:addons/account_fiscal_year_closing_range/wizards/mapping_range_wizard.py:0
+#, fuzzy
 msgid ""
 "This wizard must be opened from a fiscal year closing configuration or "
 "template."
 msgstr ""
+"Este asistente debe abrirse desde unha configuración ou un modelo de peche "
+"do exercicio fiscal."
 
 #. module: account_fiscal_year_closing_range
 #: model:ir.model,name:account_fiscal_year_closing_range.model_fiscalyear_closing_range_wizard
+#, fuzzy
 msgid "Wizard for generating account range mappings in fiscal year closing"
 msgstr ""
+"Asistente para xerar as correspondencias de intervalos de contas no peche do "
+"exercicio fiscal"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
@@ -276,10 +346,12 @@ msgstr ""
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "e.g. 3.1.01.001 - Account Name"
-msgstr ""
+msgstr "p. ex. 3.1.01.001 - Nome da conta"
 
 #. module: account_fiscal_year_closing_range
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year_closing_range.view_account_fiscalyear_closing_mapping_range_wizard_form
+#, fuzzy
 msgid "e.g. Closing"
-msgstr ""
+msgstr "p. ex. Peche"
