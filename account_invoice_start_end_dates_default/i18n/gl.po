@@ -6,82 +6,107 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model,name:account_invoice_start_end_dates_default.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model,name:account_invoice_start_end_dates_default.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_res_company__start_end_dates_from_bill_date
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_res_config_settings__start_end_dates_from_bill_date
+#, fuzzy
 msgid "Default Start/End Dates from Bill Date"
 msgstr ""
+"Datas de inicio/fin predeterminadas a partir da data da factura de provedor"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_res_company__start_end_dates_from_invoice_date
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_res_config_settings__start_end_dates_from_invoice_date
+#, fuzzy
 msgid "Default Start/End Dates from Invoice Date"
-msgstr ""
+msgstr "Datas de inicio/fin predeterminadas a partir da data da factura"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,help:account_invoice_start_end_dates_default.field_res_company__start_end_dates_from_invoice_date
 #: model:ir.model.fields,help:account_invoice_start_end_dates_default.field_res_config_settings__start_end_dates_from_invoice_date
+#, fuzzy
 msgid ""
 "If enabled, the lines of customer invoices and refunds that don't have a "
 "Start Date and an End Date get the invoice date as Start Date and End Date."
 msgstr ""
+"Se está activado, as liñas das facturas de cliente e das facturas "
+"rectificativas que non teñan unha data de inicio e unha data de fin reciben "
+"a data da factura como data de inicio e data de fin."
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,help:account_invoice_start_end_dates_default.field_res_company__start_end_dates_from_bill_date
 #: model:ir.model.fields,help:account_invoice_start_end_dates_default.field_res_config_settings__start_end_dates_from_bill_date
+#, fuzzy
 msgid ""
 "If enabled, the lines of vendor bills and refunds that don't have a Start "
 "Date and an End Date get the bill date as Start Date and End Date."
 msgstr ""
+"Se está activado, as liñas das facturas de provedor e das facturas "
+"rectificativas que non teñan unha data de inicio e unha data de fin reciben "
+"a data da factura de provedor como data de inicio e data de fin."
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model,name:account_invoice_start_end_dates_default.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model,name:account_invoice_start_end_dates_default.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_account_move_line__end_date
+#, fuzzy
 msgid "Line End Date"
-msgstr ""
+msgstr "Data de fin da liña"
 
 #. module: account_invoice_start_end_dates_default
 #: model:ir.model.fields,field_description:account_invoice_start_end_dates_default.field_account_move_line__start_date
+#, fuzzy
 msgid "Line Start Date"
-msgstr ""
+msgstr "Data de inicio da liña"
 
 #. module: account_invoice_start_end_dates_default
 #: model_terms:ir.ui.view,arch_db:account_invoice_start_end_dates_default.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Use the bill date as Start Date and End Date of the bill lines that don't "
 "have them"
 msgstr ""
+"Usar a data da factura de provedor como data de inicio e data de fin das "
+"liñas da factura de provedor que non as teñan"
 
 #. module: account_invoice_start_end_dates_default
 #: model_terms:ir.ui.view,arch_db:account_invoice_start_end_dates_default.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Use the invoice date as Start Date and End Date of the invoice lines that "
 "don't have them"
 msgstr ""
+"Usar a data da factura como data de inicio e data de fin das liñas da "
+"factura que non as teñan"
