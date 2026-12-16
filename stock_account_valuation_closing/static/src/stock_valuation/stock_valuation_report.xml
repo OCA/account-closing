@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t
+        t-name="stock_account_valuation_closing.StockValuationReport.Filters"
+        t-inherit="account.StockValuationReport.Filters"
+        t-inherit-mode="extension"
+    >
+        <xpath
+            expr="//t[@t-call='account.StockValuationReport.FilterDate']"
+            position="after"
+        >
+            <button
+                class="btn btn-secondary o_stock_valuation_per_product d-print-none"
+                t-att-class="{'active': this.perProduct}"
+                type="button"
+                t-att-aria-pressed="this.perProduct ? 'true' : 'false'"
+                title="Show the stock variation per product, as the stock closing per product would post it"
+                t-on-click="this.onPerProductClick"
+            >
+                <span
+                class="form-check form-switch d-inline-block m-0 me-1 ps-0 align-middle"
+            >
+                <input
+                    type="checkbox"
+                    class="form-check-input m-0 pe-none"
+                    tabindex="-1"
+                    t-att-checked="this.perProduct"
+                />
+            </span>
+                Per Product
+            </button>
+        </xpath>
+    </t>
+
+    <t
+        t-name="stock_account_valuation_closing.StockValuationReport.StockVariation"
+        t-inherit="account.StockValuationReport.StockVariation"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//StockValuationReportLine" position="attributes">
+            <attribute name="t-key">this.controller.stockVariationKey</attribute>
+        </xpath>
+    </t>
+</templates>
