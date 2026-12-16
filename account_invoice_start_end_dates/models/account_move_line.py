@@ -67,3 +67,20 @@ class AccountMoveLine(models.Model):
                         )
                         % (moveline.product_id.display_name)
                     )
+
+    @api.constrains("company_id", "start_date", "end_date")
+    def _compute_name(self):
+        res = super()._compute_name()
+        for line in self:
+            if (
+                line.name
+                and line.company_id.include_start_end_dates_into_account_move_line_name
+                and line.start_date
+                and line.end_date
+            ):
+                line.name += _(
+                    "\nfrom %(start_date)s to %(end_date)s",
+                    start_date=format_date(self.env, line.start_date),
+                    end_date=format_date(self.env, line.end_date),
+                )
+        return res

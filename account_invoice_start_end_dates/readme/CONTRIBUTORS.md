@@ -2,3 +2,4 @@
 - Jeroen Evens \<<jeroen.evens@dynapps.be>\>
 - [Trobz](https://trobz.com):  
   - Thao Le <thaolt@trobz.com>
+- Alexis Anthonissen \<<alexis.anthonissen@acsone.eu>\>
