@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--
+        Inventory > Configuration > Settings > Valuation. No groups: whoever can
+        open the settings (Administration / Settings) sees them, also without an
+        Accounting role.
+    -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stock.account</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40" />
+        <field name="inherit_id" ref="stock_account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block name="valuation_setting_container" position="inside">
+                <setting
+                    id="stock_valuation_account_setting"
+                    string="Stock Valuation Account"
+                    help="Stock account of the products whose category has no Stock Account of its own."
+                >
+                    <field
+                        name="stock_closing_valuation_account_id"
+                        options="{'no_create': True}"
+                    />
+                </setting>
+                <setting
+                    id="stock_revaluation_account_setting"
+                    string="Stock Revaluation Account"
+                    help="Account on which cost updates and value corrections post their inventory value change, for the categories without a specific account."
+                >
+                    <field
+                        name="property_stock_revaluation_account"
+                        options="{'no_create': True}"
+                    />
+                </setting>
+                <setting
+                    id="stock_closing_per_product_setting"
+                    help="Split the stock closing entry per product, so the balance of the stock accounts can be analysed per product."
+                >
+                    <field name="stock_closing_per_product" />
+                </setting>
+            </block>
+        </field>
+    </record>
+
+    <!--
+        Accounting > Configuration > Settings > Default Accounts: the default
+        Stock Revaluation account of the product categories, next to the other
+        default product accounts.
+    -->
+    <record id="res_config_settings_view_form_account" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.account</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40" />
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//setting[@id='product_accounts']/div[hasclass('content-group')]"
+                position="inside"
+            >
+                <div class="row mt8">
+                    <label
+                        for="property_stock_revaluation_account"
+                        string="Stock Revaluation"
+                        class="col-lg-5 o_light_label"
+                    />
+                    <field
+                        name="property_stock_revaluation_account"
+                        options="{'no_create': True}"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

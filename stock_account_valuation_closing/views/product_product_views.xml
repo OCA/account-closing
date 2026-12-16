@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="product_product_stock_tree" model="ir.ui.view">
+        <field name="name">product.product.stock.list.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree" />
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="stock_valuation_account_id" optional="show" />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_search_form_view_stock_report" model="ir.ui.view">
+        <field name="name">product.product.search.stock.report.inherit</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_search_form_view_stock_report" />
+        <field name="arch" type="xml">
+            <filter name="group_by_categ_id" position="after">
+                <filter
+                    name="group_by_stock_valuation_account_id"
+                    string="Stock Account"
+                    context="{'group_by': 'stock_valuation_account_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

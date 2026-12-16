@@ -1,0 +1,610 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="generator" content="Docutils: https://docutils.sourceforge.io/" />
+<title>Stock Account Valuation Closing</title>
+<style type="text/css">
+
+/*
+:Author: David Goodger (goodger@python.org)
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
+:Copyright: This stylesheet has been placed in the public domain.
+
+Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
+
+See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
+customize this style sheet.
+*/
+
+/* used to remove borders from tables and images */
+.borderless, table.borderless td, table.borderless th {
+  border: 0 }
+
+table.borderless td, table.borderless th {
+  /* Override padding for "table.docutils td" with "! important".
+     The right padding separates the table cells. */
+  padding: 0 0.5em 0 0 ! important }
+
+.first {
+  /* Override more specific margin styles with "! important". */
+  margin-top: 0 ! important }
+
+.last, .with-subtitle {
+  margin-bottom: 0 ! important }
+
+.hidden {
+  display: none }
+
+.subscript {
+  vertical-align: sub;
+  font-size: smaller }
+
+.superscript {
+  vertical-align: super;
+  font-size: smaller }
+
+a.toc-backref {
+  text-decoration: none ;
+  color: black }
+
+blockquote.epigraph {
+  margin: 2em 5em ; }
+
+dl.docutils dd {
+  margin-bottom: 0.5em }
+
+object[type="image/svg+xml"], object[type="application/x-shockwave-flash"] {
+  overflow: hidden;
+}
+
+/* Uncomment (and remove this text!) to get bold-faced definition list terms
+dl.docutils dt {
+  font-weight: bold }
+*/
+
+div.abstract {
+  margin: 2em 5em }
+
+div.abstract p.topic-title {
+  font-weight: bold ;
+  text-align: center }
+
+div.admonition, div.attention, div.caution, div.danger, div.error,
+div.hint, div.important, div.note, div.tip, div.warning {
+  margin: 2em ;
+  border: medium outset ;
+  padding: 1em }
+
+div.admonition p.admonition-title, div.hint p.admonition-title,
+div.important p.admonition-title, div.note p.admonition-title,
+div.tip p.admonition-title {
+  font-weight: bold ;
+  font-family: sans-serif }
+
+div.attention p.admonition-title, div.caution p.admonition-title,
+div.danger p.admonition-title, div.error p.admonition-title,
+div.warning p.admonition-title, .code .error {
+  color: red ;
+  font-weight: bold ;
+  font-family: sans-serif }
+
+/* Uncomment (and remove this text!) to get reduced vertical space in
+   compound paragraphs.
+div.compound .compound-first, div.compound .compound-middle {
+  margin-bottom: 0.5em }
+
+div.compound .compound-last, div.compound .compound-middle {
+  margin-top: 0.5em }
+*/
+
+div.dedication {
+  margin: 2em 5em ;
+  text-align: center ;
+  font-style: italic }
+
+div.dedication p.topic-title {
+  font-weight: bold ;
+  font-style: normal }
+
+div.figure {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+div.footer, div.header {
+  clear: both;
+  font-size: smaller }
+
+div.line-block {
+  display: block ;
+  margin-top: 1em ;
+  margin-bottom: 1em }
+
+div.line-block div.line-block {
+  margin-top: 0 ;
+  margin-bottom: 0 ;
+  margin-left: 1.5em }
+
+div.sidebar {
+  margin: 0 0 0.5em 1em ;
+  border: medium outset ;
+  padding: 1em ;
+  background-color: #ffffee ;
+  width: 40% ;
+  float: right ;
+  clear: right }
+
+div.sidebar p.rubric {
+  font-family: sans-serif ;
+  font-size: medium }
+
+div.system-messages {
+  margin: 5em }
+
+div.system-messages h1 {
+  color: red }
+
+div.system-message {
+  border: medium outset ;
+  padding: 1em }
+
+div.system-message p.system-message-title {
+  color: red ;
+  font-weight: bold }
+
+div.topic {
+  margin: 2em }
+
+h1.section-subtitle, h2.section-subtitle, h3.section-subtitle,
+h4.section-subtitle, h5.section-subtitle, h6.section-subtitle {
+  margin-top: 0.4em }
+
+h1.title {
+  text-align: center }
+
+h2.subtitle {
+  text-align: center }
+
+hr.docutils {
+  width: 75% }
+
+img.align-left, .figure.align-left, object.align-left, table.align-left {
+  clear: left ;
+  float: left ;
+  margin-right: 1em }
+
+img.align-right, .figure.align-right, object.align-right, table.align-right {
+  clear: right ;
+  float: right ;
+  margin-left: 1em }
+
+img.align-center, .figure.align-center, object.align-center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table.align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.align-left {
+  text-align: left }
+
+.align-center {
+  clear: both ;
+  text-align: center }
+
+.align-right {
+  text-align: right }
+
+/* reset inner alignment in figures */
+div.align-right {
+  text-align: inherit }
+
+/* div.align-center * { */
+/*   text-align: left } */
+
+.align-top    {
+  vertical-align: top }
+
+.align-middle {
+  vertical-align: middle }
+
+.align-bottom {
+  vertical-align: bottom }
+
+ol.simple, ul.simple {
+  margin-bottom: 1em }
+
+ol.arabic {
+  list-style: decimal }
+
+ol.loweralpha {
+  list-style: lower-alpha }
+
+ol.upperalpha {
+  list-style: upper-alpha }
+
+ol.lowerroman {
+  list-style: lower-roman }
+
+ol.upperroman {
+  list-style: upper-roman }
+
+p.attribution {
+  text-align: right ;
+  margin-left: 50% }
+
+p.caption {
+  font-style: italic }
+
+p.credits {
+  font-style: italic ;
+  font-size: smaller }
+
+p.label {
+  white-space: nowrap }
+
+p.rubric {
+  font-weight: bold ;
+  font-size: larger ;
+  color: maroon ;
+  text-align: center }
+
+p.sidebar-title {
+  font-family: sans-serif ;
+  font-weight: bold ;
+  font-size: larger }
+
+p.sidebar-subtitle {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+p.topic-title {
+  font-weight: bold }
+
+pre.address {
+  margin-bottom: 0 ;
+  margin-top: 0 ;
+  font: inherit }
+
+pre.literal-block, pre.doctest-block, pre.math, pre.code {
+  margin-left: 2em ;
+  margin-right: 2em }
+
+pre.code .ln { color: gray; } /* line numbers */
+pre.code, code { background-color: #eeeeee }
+pre.code .comment, code .comment { color: #5C6576 }
+pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
+pre.code .literal.string, code .literal.string { color: #0C5404 }
+pre.code .name.builtin, code .name.builtin { color: #352B84 }
+pre.code .deleted, code .deleted { background-color: #DEB0A1}
+pre.code .inserted, code .inserted { background-color: #A3D289}
+
+span.classifier {
+  font-family: sans-serif ;
+  font-style: oblique }
+
+span.classifier-delimiter {
+  font-family: sans-serif ;
+  font-weight: bold }
+
+span.interpreted {
+  font-family: sans-serif }
+
+span.option {
+  white-space: nowrap }
+
+span.pre {
+  white-space: pre }
+
+span.problematic, pre.problematic {
+  color: red }
+
+span.section-subtitle {
+  /* font-size relative to parent (h1..h6 element) */
+  font-size: 80% }
+
+table.citation {
+  border-left: solid 1px gray;
+  margin-left: 1px }
+
+table.docinfo {
+  margin: 2em 4em }
+
+table.docutils {
+  margin-top: 0.5em ;
+  margin-bottom: 0.5em }
+
+table.footnote {
+  border-left: solid 1px black;
+  margin-left: 1px }
+
+table.docutils td, table.docutils th,
+table.docinfo td, table.docinfo th {
+  padding-left: 0.5em ;
+  padding-right: 0.5em ;
+  vertical-align: top }
+
+table.docutils th.field-name, table.docinfo th.docinfo-name {
+  font-weight: bold ;
+  text-align: left ;
+  white-space: nowrap ;
+  padding-left: 0 }
+
+/* "booktabs" style (no vertical lines) */
+table.docutils.booktabs {
+  border: 0px;
+  border-top: 2px solid;
+  border-bottom: 2px solid;
+  border-collapse: collapse;
+}
+table.docutils.booktabs * {
+  border: 0px;
+}
+table.docutils.booktabs th {
+  border-bottom: thin solid;
+  text-align: left;
+}
+
+h1 tt.docutils, h2 tt.docutils, h3 tt.docutils,
+h4 tt.docutils, h5 tt.docutils, h6 tt.docutils {
+  font-size: 100% }
+
+ul.auto-toc {
+  list-style-type: none }
+
+</style>
+</head>
+<body>
+<div class="document">
+
+
+<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme">
+<img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" />
+</a>
+<div class="section" id="stock-account-valuation-closing">
+<h1>Stock Account Valuation Closing</h1>
+<!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! This file is generated by oca-gen-addon-readme !!
+!! changes will be overwritten.                   !!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! source digest: sha256:1ed1abf3a954db3f88bec47b3bd5fddfa1cd138284e3000a8c0f5b433de74a1d
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+<p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Beta" src="https://img.shields.io/badge/maturity-Beta-yellow.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/lgpl-3.0-standalone.html"><img alt="License: LGPL-3" src="https://img.shields.io/badge/license-LGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/account-closing/tree/20.0/stock_account_valuation_closing"><img alt="OCA/account-closing" src="https://img.shields.io/badge/github-OCA%2Faccount--closing-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/account-closing-20-0/account-closing-20-0-stock_account_valuation_closing"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/account-closing&amp;target_branch=20.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
+<p>This module fixes and extends the inventory valuation of Odoo (stock
+closing and accruals):</p>
+<ul class="simple">
+<li>Every cost update, stock move value correction and lot cost change
+posts its inventory value change right away on a stock revaluation
+account, instead of it reaching stock variation at the closing.</li>
+<li>The stock closing can be split per product, and the Inventory
+Valuation report can show the stock variation per product before the
+closing.</li>
+<li>Accruals of standard-cost products are booked at the standard price,
+with the rest on the price difference account, like the vendor bill;
+every accrual line of an order line carries its product.</li>
+<li>Received-not-billed accruals of periodic FIFO and AVCO products are
+booked on stock valuation.</li>
+<li>The stock report shows the stock account of each product and can be
+grouped by it.</li>
+</ul>
+<p><strong>Table of contents</strong></p>
+<div class="contents local topic" id="contents">
+<ul class="simple">
+<li><a class="reference internal" href="#configuration" id="toc-entry-1">Configuration</a></li>
+<li><a class="reference internal" href="#usage" id="toc-entry-2">Usage</a><ul>
+<li><a class="reference internal" href="#revaluation-account" id="toc-entry-3">Revaluation account</a></li>
+<li><a class="reference internal" href="#closing-per-product" id="toc-entry-4">Closing per product</a></li>
+<li><a class="reference internal" href="#accruals" id="toc-entry-5">Accruals</a></li>
+<li><a class="reference internal" href="#stock-report" id="toc-entry-6">Stock report</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bug-tracker" id="toc-entry-7">Bug Tracker</a></li>
+<li><a class="reference internal" href="#credits" id="toc-entry-8">Credits</a><ul>
+<li><a class="reference internal" href="#authors" id="toc-entry-9">Authors</a></li>
+<li><a class="reference internal" href="#contributors" id="toc-entry-10">Contributors</a></li>
+<li><a class="reference internal" href="#maintainers" id="toc-entry-11">Maintainers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="configuration">
+<h2><a class="toc-backref" href="#toc-entry-1">Configuration</a></h2>
+<ul class="simple">
+<li>Inventory &gt; Configuration &gt; Product Categories: <em>Stock Revaluation
+Account</em> per category (Accounting tab, shown to Read-only and to
+Accounting administrators).</li>
+<li>Inventory &gt; Configuration &gt; Settings &gt; Valuation, shown to everyone
+who can open the settings:<ul>
+<li><em>Stock Valuation Account</em>: the company stock account, for the
+categories without a Stock Account of their own (Enterprise also
+shows it in the Accounting settings).</li>
+<li><em>Stock Revaluation Account</em>: the default for the categories without
+an account of their own. When the account is cleared on a category,
+its revaluations post no entry and stay on stock variation at the
+closing. Also in Accounting &gt; Configuration &gt; Settings &gt; Default
+Accounts &gt; Product Accounts.</li>
+<li><em>Stock Closing per Product</em>: split the closing entry per product.</li>
+</ul>
+</li>
+<li>Price difference account on the category and Anglo-Saxon accounting on
+the company: needed for the standard-cost accrual split.</li>
+</ul>
+</div>
+<div class="section" id="usage">
+<h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
+<div class="section" id="revaluation-account">
+<h3><a class="toc-backref" href="#toc-entry-3">Revaluation account</a></h3>
+<p>Every change of the inventory value that is not a stock move is recorded
+in Inventory &gt; Reporting &gt; Valuation Adjustments (developer mode), with
+its <em>Inventory Impact</em> computed when the change is made:</p>
+<ul class="simple">
+<li>a cost update of the product: (new cost - old cost) x quantity on hand
+at the date of the update;</li>
+<li>an <em>Adjust Valuation</em> of a done stock move (FIFO/AVCO): the change of
+the inventory value of the product, so only the part still in stock
+(10 received at 10, 4 sold, receipt corrected to 120: impact 12). A
+correction of a standard-cost product has no impact;</li>
+<li>a cost change of a lot (lot-valuated products, also standard cost):
+the change of the value of the lot.</li>
+</ul>
+<p>Each change with an impact posts a journal entry right away, in the
+stock journal, dated at the change (company timezone): stock valuation
+against the revaluation account of the category, both lines with the
+product. Example: 10 units, cost 10 -&gt; 12: stock valuation +20,
+revaluation -20. In a locked period Odoo moves the date to the first
+open period, as for any entry. The adjustment shows its <em>Journal Entry</em>,
+the entry has a <em>Product Value</em> button. The stock closing has no
+revaluation line: the change is already in the stock valuation balance.
+Without a revaluation account no entry is posted and the change goes to
+stock variation at the closing, as in standard.</p>
+<p>For real-time products Odoo also corrects the journal entries of the
+stock moves themselves, when their location has a valuation account
+(inventory adjustments, production). The revaluation only posts what
+those entries leave: an <em>Adjust Valuation</em> of an inventory gain is
+booked completely on the account of the location, so its <em>Inventory
+Impact</em> is 0 and it has no revaluation entry.</p>
+<p>A move correction or a lot cost change counts in the inventory value
+from the date of the move (a standard-cost lot at every date), but its
+entry is dated at the change: a closing dated before the change and made
+after it puts the amount on stock variation, and the next closing takes
+it back.</p>
+<p>Odoo might start posting the entries of adjustments itself, for
+real-time products only, on stock variation
+(<a class="reference external" href="https://github.com/odoo/odoo/pull/284174">odoo/odoo#284174</a>). The
+module is ready for it: with a revaluation account the entry stays the
+one of this module, without one Odoo posts its own. That pull request
+also makes the date and the new cost editable; this module keeps them
+read-only, because the revaluation entries do not follow such an edit
+correctly: a change that was already closed to stock variation would be
+posted again in full, and the entry of the next cost update would keep
+its old amount.</p>
+</div>
+<div class="section" id="closing-per-product">
+<h3><a class="toc-backref" href="#toc-entry-4">Closing per product</a></h3>
+<p>With the setting on, the stock variation, location reclassification and
+continental variation lines carry their product. After the closing the
+balance of a product on its stock valuation account is its inventory
+value. The totals per account are the same as without the setting.
+Journal items without product (older closings, manual entries) are
+corrected on one line without product: the first closing after switching
+the setting on posts large lines per product and an opposite line
+without product.</p>
+<p>The Inventory Valuation report has a <em>Per Product</em> toggle (off by
+default) to review the stock variation per product before generating the
+entries: each stock valuation account of the Stock Variation section
+lists its products right away (inventory value minus the journal items
+of the product on the account, largest amount first) and the line
+without product, as the closing per product would post them at the
+report date. It is a preview, with or without the setting; the totals
+per account do not change. A product line opens the product. Every line
+shows the name of its account, also a stock account of another company.</p>
+</div>
+<div class="section" id="accruals">
+<h3><a class="toc-backref" href="#toc-entry-5">Accruals</a></h3>
+<p>For a real-time standard-cost product with a price difference account
+(Anglo-Saxon only), a bill-to-receive accrual books stock valuation at
+quantity x standard price of the accrual date and the rest on price
+difference, like the vendor bill will; the accrual account keeps the
+order amount. Example: 10 received at 10, standard price 9: stock
+valuation 90, price difference 10, bills to receive -100. The
+billed-not-received accrual does the opposite.</p>
+<p>For a periodic FIFO or AVCO product, a bill-to-receive accrual books
+stock valuation instead of the expense account of the product (often the
+stock variation account): the goods are in the inventory value of the
+closing, so the closing with accruals posts no stock variation for them,
+and the Inventory Valuation report shows the accrual as inventory
+valuation. Example: 10 received at 10, not billed: stock valuation 100,
+bills to receive -100, no closing line. After the reversal and the bill
+(on the expense account) the next closing puts stock valuation back on
+the inventory value. Billed-not-received accruals (goods not in stock)
+and periodic standard-cost products keep the standard accrual on the
+expense account.</p>
+<p>Standard leaves periodic products out of the accruals of the stock
+closing and the Inventory Valuation report; this module keeps the
+purchases of periodic FIFO and AVCO products in them (bills to receive
+and billed not received), so the closing with accruals stays correct for
+them.</p>
+<p>Every accrual line of an order line carries its product, also the cost
+and price difference lines; only the <em>Accrued total</em> lines have no
+product. The counterpart lines are merged per product and account, never
+across products (standard merges the products into one line; the
+upstream test <tt class="docutils literal">sale_stock</tt>
+<tt class="docutils literal">test_accrued_order_in_anglo_saxon_standard_perpetual_multiple_so_lines</tt>
+fails for that reason). The stock valuation and cost lines stay one per
+order line, as in standard.</p>
+<p>The accruals and the Inventory Valuation report read the cost of the
+products (cost of the goods delivered not invoiced, standard price of
+the price difference) as superuser: with a module that restricts the
+cost to a group, such as <tt class="docutils literal">product_cost_security</tt>, they work for users
+outside that group too, instead of failing on an access error.</p>
+<p>An accrual entry of several orders (the stock closing, or the wizard on
+several orders) has one <em>Accrued total</em> line per accrual account and
+currency, instead of one per order; the analytic distributions are
+blended as within one order.</p>
+<p>An accrual entry with a line without account is refused with the
+categories to fix, also in the stock closing with accruals. Standard
+skips that entry silently while the Inventory Valuation report shows its
+amounts (for example sales accruals without <em>Invoices to be Issued</em>
+account on the category or the company). The wizard still shows its
+preview, so an <em>Accrual Account</em> can be chosen instead.</p>
+</div>
+<div class="section" id="stock-report">
+<h3><a class="toc-backref" href="#toc-entry-6">Stock report</a></h3>
+<p>Inventory &gt; Reporting &gt; Stock has a <em>Stock Account</em> column and group by:
+the stock valuation account the closing uses for the product in the
+current company (category, parent categories, company default). The
+Total Value is summed per group, also at a past date. Note: the totals
+value every product of the grouped search (as many as the stock report
+without grouping would show over all pages), so grouping a database with
+many products takes a while.</p>
+</div>
+</div>
+<div class="section" id="bug-tracker">
+<h2><a class="toc-backref" href="#toc-entry-7">Bug Tracker</a></h2>
+<p>Bugs are tracked on <a class="reference external" href="https://github.com/OCA/account-closing/issues">GitHub Issues</a>.
+In case of trouble, please check there if your issue has already been reported.
+If you spotted it first, help us to smash it by providing a detailed and welcomed
+<a class="reference external" href="https://github.com/OCA/account-closing/issues/new?body=module:%20stock_account_valuation_closing%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**">feedback</a>.</p>
+<p>Do not contact contributors directly about support or help with technical issues.</p>
+</div>
+<div class="section" id="credits">
+<h2><a class="toc-backref" href="#toc-entry-8">Credits</a></h2>
+<div class="section" id="authors">
+<h3><a class="toc-backref" href="#toc-entry-9">Authors</a></h3>
+<ul class="simple">
+<li>360 ERP</li>
+</ul>
+</div>
+<div class="section" id="contributors">
+<h3><a class="toc-backref" href="#toc-entry-10">Contributors</a></h3>
+<ul class="simple">
+<li><a class="reference external" href="https://www.360erp.com">360 ERP</a>:<ul>
+<li>Cas Vissers</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="section" id="maintainers">
+<h3><a class="toc-backref" href="#toc-entry-11">Maintainers</a></h3>
+<p>This module is maintained by the OCA.</p>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
+<p>OCA, or the Odoo Community Association, is a nonprofit organization whose
+mission is to support the collaborative development of Odoo features and
+promote its widespread use.</p>
+<p>Current <a class="reference external" href="https://odoo-community.org/page/maintainer-role">maintainer</a>:</p>
+<p><a class="reference external image-reference" href="https://github.com/CasVissers-360ERP"><img alt="CasVissers-360ERP" src="https://github.com/CasVissers-360ERP.png?size=40px" /></a></p>
+<p>This module is part of the <a class="reference external" href="https://github.com/OCA/account-closing/tree/20.0/stock_account_valuation_closing">OCA/account-closing</a> project on GitHub.</p>
+<p>You are welcome to contribute. To learn how please visit <a class="reference external" href="https://odoo-community.org/page/Contribute">https://odoo-community.org/page/Contribute</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

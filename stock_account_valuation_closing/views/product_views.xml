@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_category_property_form" model="ir.ui.view">
+        <field name="name">product.category.stock.property.form.inherit</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="account.view_category_property_form" />
+        <field name="arch" type="xml">
+            <!--
+                Standard shows the Accounting tab to Read-only only, which the
+                accounting administrator lacks without Enterprise's accountant
+                module (Community, or stock_accountant alone).
+            -->
+            <page name="accounting" position="attributes">
+                <attribute
+                    name="groups"
+                >account.group_account_readonly,account.group_account_manager</attribute>
+            </page>
+            <field name="account_stock_variation_id" position="after">
+                <field
+                    name="property_stock_revaluation_account"
+                    string="Stock Revaluation Account"
+                    options="{'no_create': True}"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
