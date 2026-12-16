@@ -5,6 +5,17 @@
         <field name="model">product.value</field>
         <field name="inherit_id" ref="stock_account.product_value_list_view" />
         <field name="arch" type="xml">
+            <!-- Keep the date and the new cost read-only after a merge of
+                 odoo/odoo#284174. Revaluation entries do not follow such an edit
+                 correctly: the full impact is posted again when the change
+                 was already closed to stock variation, and the entry of the next
+                 cost update keeps its old amount. -->
+            <field name="date" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
+            <field name="new_cost" position="attributes">
+                <attribute name="readonly">1</attribute>
+            </field>
             <field name="adjustment" position="after">
                 <field name="revaluation_amount" readonly="1" optional="show" />
                 <field

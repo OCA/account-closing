@@ -3,6 +3,7 @@
 
 from datetime import date
 from unittest import skipUnless
+from unittest.mock import patch
 
 from odoo import fields
 from odoo.tests import tagged
@@ -72,6 +73,31 @@ class TestRevaluationEdit(TestStockValuationClosingCommon):
         self.assertEqual(product_value.revaluation_amount, 0.0)
         self.assertFalse(product_value.account_move_id)
         self.assertFalse(move.exists())
+
+    def test_update_older_than_the_revaluation_account(self):
+        """A cost update made before the category had a revaluation account is
+        left to the closing: no entry when Odoo syncs the entries later on
+        (odoo/odoo#284174, on every write)."""
+        category = self._create_category("Account Set Later")
+        product = self._create_product("Updated Before", 10.0, 10.0, category=category)
+        self._set_cost(product, 12.0, self.REVALUATION_DATE)
+        product_value = self._last_value(product)
+        # Drop the entry of Odoo, if it already posts one
+        product_value.account_move_id = False
+        self.assertEqual(product_value.revaluation_amount, 20.0)
+        self._set_revaluation_account(self.category_revaluation_account, category)
+        left_to_odoo = []
+
+        with patch.object(
+            StandardProductValue,
+            "action_create_or_update_account_moves",
+            lambda records: left_to_odoo.extend(records.ids),
+            create=True,
+        ):
+            product_value.action_create_or_update_account_moves()
+
+        self.assertFalse(product_value.account_move_id)
+        self.assertFalse(left_to_odoo)
 
     @skipUnless(ODOO_POSTS_PRODUCT_VALUES, "Odoo does not replay an edited value")
     def test_new_cost_of_a_move_correction(self):

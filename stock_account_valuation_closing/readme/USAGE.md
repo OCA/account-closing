@@ -23,21 +23,26 @@ closing has no revaluation line: the change is already in the stock valuation
 balance. Without a revaluation account no entry is posted and the change goes
 to stock variation at the closing, as in standard.
 
+For real-time products Odoo also corrects the journal entries of the stock moves
+themselves, when their location has a valuation account (inventory adjustments,
+production). The revaluation only posts what those entries leave: an *Adjust
+Valuation* of an inventory gain is booked completely on the account of the
+location, so its *Inventory Impact* is 0 and it has no revaluation entry.
+
 A move correction or a lot cost change counts in the inventory value from the
 date of the move (a standard-cost lot at every date), but its entry is dated at
 the change: a closing dated before the change and made after it puts the
 amount on stock variation, and the next closing takes it back.
 
-A later edit of the date or the new cost of an adjustment updates its entry:
-a cost update is valued again at its new date, a move correction or a lot cost
-change by the change of the inventory value the edit causes. An entry whose
-amount becomes zero is deleted.
-
-Odoo is about to post the entries of adjustments itself
-([odoo/odoo#284174](https://github.com/odoo/odoo/pull/284174), real-time
-products only, on stock variation). The module is ready for it: with a
-revaluation account the entry stays the one of this module, without one Odoo
-posts its own.
+Odoo might start posting the entries of adjustments itself, for real-time products
+only, on stock variation
+([odoo/odoo#284174](https://github.com/odoo/odoo/pull/284174)).
+The module is ready for it: with a revaluation account the entry stays the one of
+this module, without one Odoo posts its own.
+That pull request also makes the date and the new cost editable; this module keeps
+them read-only, because the revaluation entries do not follow such an edit
+correctly: a change that was already closed to stock variation would be posted
+again in full, and the entry of the next cost update would keep its old amount.
 
 ## Closing per product
 

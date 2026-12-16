@@ -10,6 +10,7 @@ from . import test_post_init_hook
 from . import test_revaluation
 from . import test_revaluation_edit
 from . import test_revaluation_move_lot
+from . import test_revaluation_real_time_move
 from . import test_settings_views
 from . import test_stock_account_on_product
 from . import test_valuation_report_per_product
