@@ -96,6 +96,10 @@
                             />
                             <field name="move_ref" readonly="state == 'done'" />
                             <field name="move_partner" readonly="state == 'done'" />
+                            <field
+                                name="move_counterpart_partner"
+                                readonly="state == 'done'"
+                            />
                             <field name="move_id" />
                             <field name="move_reversal_id" />
                         </group>
