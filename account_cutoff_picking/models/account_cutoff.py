@@ -426,6 +426,13 @@ class AccountCutoff(models.Model):
                         so_line, "sale", oline_dict, cutoff_datetime
                     )
 
+    def _get_cutoff_picking_type_codes(self):
+        self.ensure_one()
+        return {
+            "accrued_revenue": ["outgoing"],
+            "accrued_expense": ["incoming"],
+        }[self.cutoff_type]
+
     def get_lines(self):
         res = super().get_lines()
         aclo = self.env["account.cutoff.line"]
@@ -453,18 +460,13 @@ class AccountCutoff(models.Model):
 
         # ACCURAL
         if cutoff_type in ("accrued_revenue", "accrued_expense"):
-            pick_type_map = {
-                "accrued_revenue": "outgoing",
-                "accrued_expense": "incoming",
-            }
-
             min_date_dt = cutoff_datetime - relativedelta(
                 days=self.picking_interval_days
             )
 
             pickings = self.env["stock.picking"].search(
                 [
-                    ("picking_type_code", "=", pick_type_map[cutoff_type]),
+                    ("picking_type_code", "in", self._get_cutoff_picking_type_codes()),
                     ("state", "=", "done"),
                     ("date_done", "<=", cutoff_datetime),
                     ("date_done", ">=", min_date_dt),
