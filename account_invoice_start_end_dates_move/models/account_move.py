@@ -10,49 +10,65 @@ class AccountMove(models.Model):
     start_date = fields.Date()
     end_date = fields.Date()
 
+    def copy_data(self, default=None):
+        # Follow the line fields' copy policy. In particular, when
+        # account_invoice_start_end_dates_default excludes the original period,
+        # copying the header would put it back on every new line. Credit notes
+        # request the original business fields and keep their period.
+        if not self.env.context.get("include_business_fields"):
+            default = dict(default or {})
+            line_fields = self.env["account.move.line"]._fields
+            for name in ("start_date", "end_date"):
+                if not line_fields[name].copy:
+                    default.setdefault(name, False)
+        # Let account build the copy, including its journal items, with these defaults.
+        return super().copy_data(default=default)
+
+    def _get_invoice_line_dates(self, product):
+        # A partial header must not create an incomplete period on the line.
+        if (
+            self.start_date
+            and self.end_date
+            and (self.company_id.apply_dates_all_lines or product.must_have_dates)
+        ):
+            return {"start_date": self.start_date, "end_date": self.end_date}
+        return {}
+
     @api.onchange("start_date", "end_date")
     def _onchange_dates(self):
-        for line in self.line_ids.filtered(
-            lambda x: self.company_id.apply_dates_all_lines
-            or x.product_id.must_have_dates
-        ):
-            line.start_date = line.move_id.start_date
-            line.end_date = line.move_id.end_date
+        # Unsaved invoice lines are not necessarily in line_ids yet.
+        self.invoice_line_ids._apply_dates_from_move()
 
 
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
     @api.onchange("product_id", "company_id", "display_type")
-    def _onchange_product_id(self):
+    def _apply_dates_from_move(self):
         for line in self:
-            if (
-                line.company_id.apply_dates_all_lines or line.product_id.must_have_dates
-            ) and line.display_type not in (
-                "line_section",
-                "line_note",
+            if line.display_type == "product" and not (
+                line.start_date or line.end_date
             ):
-                if line.move_id.start_date:
-                    line.start_date = line.move_id.start_date
-                if line.move_id.end_date:
-                    line.end_date = line.move_id.end_date
+                # The base ORM updates the form's pseudo-record without saving it.
+                line.update(line.move_id._get_invoice_line_dates(line.product_id))
 
-    @api.model_create_multi
-    def create(self, vals_list):
-        for vals in vals_list:
-            invoice = self.env["account.move"].browse(vals.get("move_id")).exists()
+    def _prepare_create_values(self, vals_list):
+        # Let account resolve display_type first: it may be missing from ORM
+        # commands, even for tax and payment term lines.
+        prepared = super()._prepare_create_values(vals_list)
+        for source, vals in zip(vals_list, prepared, strict=False):
+            # An explicit line period, even a partial one, takes precedence.
+            # For an empty line the header is more specific than the invoice
+            # date precomputed by account_invoice_start_end_dates_default.
             if (
-                invoice.company_id.apply_dates_all_lines
-                or vals.get("product_id")
-                and self.env["product.product"]
-                .browse(vals["product_id"])
-                .exists()
-                .must_have_dates
+                vals["display_type"] != "product"
+                or source.get("start_date")
+                or source.get("end_date")
             ):
-                if not vals.get("start_date", False):
-                    if invoice.start_date:
-                        vals["start_date"] = invoice.start_date
-                if not vals.get("end_date", False):
-                    if invoice.end_date:
-                        vals["end_date"] = invoice.end_date
-        return super().create(vals_list)
+                continue
+            # The base ORM resolves the parent to read its period and company.
+            move = self.env["account.move"].browse(vals["move_id"])
+            # The base ORM also accepts an empty product for free-text lines.
+            product = self.env["product.product"].browse(vals.get("product_id"))
+            vals.update(move._get_invoice_line_dates(product))
+        return prepared

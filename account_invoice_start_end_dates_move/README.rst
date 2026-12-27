@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ==========================================
 Account invoice start end dates on invoice
 ==========================================
@@ -17,7 +13,7 @@ Account invoice start end dates on invoice
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--closing-lightgray.png?logo=github
@@ -57,9 +53,10 @@ To use this module, you simply need to:
 1. Create an invoice.
 2. Set start and end date on invoice header.
 
-Dates will be set to lines which product has must_have_dates option
-enabled, or to all lines if general option apply_dates_all_lines is
-enabled.
+Dates will be set to product lines which product has must_have_dates
+option enabled, or to all product lines if general option
+apply_dates_all_lines is enabled. Lines that already have a start date
+or an end date keep their own period.
 
 Bug Tracker
 ===========
