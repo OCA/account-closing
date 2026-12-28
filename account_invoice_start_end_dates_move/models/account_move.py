@@ -68,6 +68,16 @@ class AccountMoveLine(models.Model):
                 continue
             # The base ORM resolves the parent to read its period and company.
             move = self.env["account.move"].browse(vals["move_id"])
+            # account.move._reverse_moves copies both date keys, even when empty.
+            # Key presence distinguishes that copy from a later create that omitted
+            # them; include_business_fields and reversed_entry_id mark the reversal.
+            if (
+                self.env.context.get("include_business_fields")
+                and "start_date" in source
+                and "end_date" in source
+                and move.reversed_entry_id
+            ):
+                continue
             # The base ORM also accepts an empty product for free-text lines.
             product = self.env["product.product"].browse(vals.get("product_id"))
             vals.update(move._get_invoice_line_dates(product))

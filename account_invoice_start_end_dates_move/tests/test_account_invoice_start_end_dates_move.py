@@ -279,3 +279,49 @@ class TestInvoiceStartEndDates(AccountTestInvoicingCommon):
         self.assertEqual(empty.end_date, invoice.end_date)
         self.assertEqual(partial.start_date.strftime("%Y-%m-%d"), self._date("01-01"))
         self.assertFalse(partial.end_date)
+
+    def test_08_reverse_keeps_cleared_period_then_new_lines_use_header(self):
+        """Copy an emptied period on reverse; later lines still use the header."""
+        self.company.apply_dates_all_lines = True
+        if "start_end_dates_from_invoice_date" in self.company._fields:
+            self.company.start_end_dates_from_invoice_date = True
+        invoice = self._create_invoice()
+        # The fixture leaves invoice_date empty; use a date distinct from the header.
+        invoice.invoice_date = self._date("06-15")
+        line = invoice.invoice_line_ids.filtered(
+            lambda invoice_line: invoice_line.product_id == self.product
+        )
+        self.assertEqual(line.start_date, invoice.start_date)
+        self.assertEqual(line.end_date, invoice.end_date)
+        # ORM write clears both dates on the saved optional-product line.
+        line.write({"start_date": False, "end_date": False})
+        # account posts the invoice so the reversal starts from a real document.
+        invoice.action_post()
+        self.assertFalse(line.start_date)
+        self.assertFalse(line.end_date)
+        # account.move._reverse_moves copies business fields with another date.
+        credit_note = invoice._reverse_moves(
+            default_values_list=[{"invoice_date": self._date("07-01")}]
+        )
+        self._assert_same_periods(invoice, credit_note)
+        copied_lines = credit_note.invoice_line_ids
+        # account write adds two ordinary lines on the reversed credit note.
+        credit_note.write(
+            {
+                "invoice_line_ids": [
+                    Command.create({"product_id": self.product.id}),
+                    Command.create(
+                        {
+                            "product_id": self.product.id,
+                            "start_date": False,
+                            "end_date": False,
+                        }
+                    ),
+                ]
+            }
+        )
+        new_lines = credit_note.invoice_line_ids - copied_lines
+        self.assertEqual(len(new_lines), 2)
+        for new_line in new_lines:
+            self.assertEqual(new_line.start_date, credit_note.start_date)
+            self.assertEqual(new_line.end_date, credit_note.end_date)
